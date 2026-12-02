@@ -183,7 +183,7 @@
 \iftb@twoside\else\reversemarginpar\fi
 
 \RequirePackage{tikz}
-\usetikzlibrary{calc,positioning}
+\usetikzlibrary{calc,positioning,fadings}
 
 \iftb@plots
   \RequirePackage{pgfplots}
@@ -945,14 +945,10 @@
     \end{tikzpicture}
   }
 
-% Easter-egg cover: Phaidon / MIT Press Dual-Monolith Gallery Edition over Kolten's signature tapestry
+% Easter-egg cover: Pure-Type Edition over Kolten's signature blurred tapestry (no boxes)
 \cs_new_protected:Nn \tb_cover_kolten:
   {
-    \definecolor{KoltenPlaque}{HTML}{181513}
-    \definecolor{KoltenIvory}{HTML}{FAF7F2}
-    \definecolor{KoltenCream}{HTML}{DDD5CA}
-    \definecolor{KoltenGold}{HTML}{E5A93C}
-    \definecolor{KoltenMuted}{HTML}{B5ACA2}
+    \definecolor{KoltenGold}{HTML}{F2C46D}
     \begin{tikzpicture}[remember~picture, overlay]
       % Full-bleed blurred tapestry backdrop (graceful fallback if image absent)
       \IfFileExists{styles/kolten-backdrop.jpg}
@@ -964,51 +960,37 @@
         {
           \fill[Primary!65!black] (current~page.south~west) rectangle (current~page.north~east);
         }
-      % Outer architectural grid hairline
-      \draw[KoltenIvory, opacity=0.24, line~width=0.5pt]
-        ([xshift=0.55in, yshift=0.55in]current~page.south~west) rectangle
-        ([xshift=-0.55in, yshift=-0.55in]current~page.north~east);
-      % Upper Title Monolith (y = -0.85in to -4.35in)
-      \fill[KoltenPlaque, fill~opacity=0.94]
-        ([xshift=0.55in, yshift=-0.85in]current~page.north~west) rectangle
-        ([xshift=-0.55in, yshift=-4.35in]current~page.north~east);
-      % Crisp 2.2pt Burnished Gold top bar
-      \fill[KoltenGold]
-        ([xshift=0.55in, yshift=-0.85in]current~page.north~west) rectangle
-        ([xshift=-0.55in, yshift=-0.88in]current~page.north~east);
-      % Subtle ivory hairline frame on left/right/bottom of monolith
-      \draw[KoltenIvory, opacity=0.20, line~width=0.5pt]
-        ([xshift=0.55in, yshift=-0.88in]current~page.north~west) --
-        ([xshift=0.55in, yshift=-4.35in]current~page.north~west) --
-        ([xshift=-0.55in, yshift=-4.35in]current~page.north~east) --
-        ([xshift=-0.55in, yshift=-0.88in]current~page.north~east);
-      % Series kicker, display title, and italic serif subtitle (dynamically positioned)
+      % Subtle organic top & bottom darkening gradients (no hard box edges)
+      \shade[top~color=black, bottom~color=black, opacity=0.48, path~fading=south]
+        (current~page.north~west) rectangle ([yshift=-5.2in]current~page.north~east);
+      \shade[bottom~color=black, top~color=black, opacity=0.52, path~fading=north]
+        (current~page.south~west) rectangle ([yshift=3.2in]current~page.south~east);
+      % Top series kicker
       \node[anchor=north~west, text=KoltenGold, font=\sffamily\bfseries\footnotesize]
-        at ([xshift=1.05in, yshift=-1.22in]current~page.north~west)
+        at ([xshift=1.0in, yshift=-1.05in]current~page.north~west)
         {\MakeUppercase{\tl_use:N \l_tb_series_tl}};
-      \node[anchor=north~west, text=KoltenIvory, align=left, text~width=6.25in,
-            font=\sffamily\bfseries\fontsize{33}{39}\selectfont] (ktitle)
-        at ([xshift=1.05in, yshift=-1.65in]current~page.north~west)
+      % Pure white STIX Two Serif display title floating directly on tapestry
+      \node[anchor=north~west, text=white, align=left, text~width=6.4in,
+            font=\rmfamily\bfseries\fontsize{42}{48}\selectfont] (ktitle)
+        at ([xshift=1.0in, yshift=-1.65in]current~page.north~west)
         {\tl_use:N \l_tb_title_tl};
-      \node[anchor=north~west, text=KoltenCream, align=left, text~width=5.90in,
-            font=\rmfamily\itshape\large]
-        at ([yshift=-0.28in]ktitle.south~west)
+      % Crisp warm-white italic subtitle anchored dynamically below title
+      \node[anchor=north~west, text=WarmPaper!92, align=left, text~width=5.4in,
+            font=\rmfamily\itshape\Large]
+        at ([yshift=-0.35in]ktitle.south~west)
         {\tl_use:N \l_tb_subtitle_tl};
-      % Lower Author & Colophon Plinth (y = 0.55in to 1.80in from bottom)
-      \fill[KoltenPlaque, fill~opacity=0.94]
-        ([xshift=0.55in, yshift=0.55in]current~page.south~west) rectangle
-        ([xshift=-0.55in, yshift=1.80in]current~page.south~east);
-      \draw[KoltenIvory, opacity=0.20, line~width=0.5pt]
-        ([xshift=0.55in, yshift=0.55in]current~page.south~west) rectangle
-        ([xshift=-0.55in, yshift=1.80in]current~page.south~east);
-      \node[anchor=west, text=KoltenIvory, font=\sffamily\bfseries\Large]
-        at ([xshift=1.05in, yshift=1.34in]current~page.south~west)
+      % Fine white bottom hairline + author & imprint
+      \draw[white, opacity=0.45, line~width=0.6pt]
+        ([xshift=1.0in, yshift=1.75in]current~page.south~west) --
+        ([xshift=-1.0in, yshift=1.75in]current~page.south~east);
+      \node[anchor=north~west, text=white, font=\sffamily\bfseries\Large]
+        at ([xshift=1.0in, yshift=1.52in]current~page.south~west)
         {\tl_use:N \l_tb_author_tl};
-      \node[anchor=west, text=KoltenMuted, font=\sffamily\small]
-        at ([xshift=1.05in, yshift=0.90in]current~page.south~west)
+      \node[anchor=north~west, text=WarmPaper!82, font=\sffamily\small]
+        at ([xshift=1.0in, yshift=1.08in]current~page.south~west)
         {\tl_use:N \l_tb_affiliation_tl};
-      \node[anchor=east, text=KoltenGold, font=\sffamily\bfseries\footnotesize]
-        at ([xshift=-1.05in, yshift=0.90in]current~page.south~east)
+      \node[anchor=north~east, text=KoltenGold, font=\sffamily\bfseries\footnotesize]
+        at ([xshift=-1.0in, yshift=1.08in]current~page.south~east)
         {\MakeUppercase{\tl_use:N \l_tb_imprint_tl}};
     \end{tikzpicture}
   }
