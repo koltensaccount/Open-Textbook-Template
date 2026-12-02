@@ -1,0 +1,27 @@
+{
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "latexmk (xelatex + biber + index)",
+      "tools": ["latexmk-xelatex"]
+    }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk-xelatex",
+      "command": "latexmk",
+      "args": [
+        "-xelatex",
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-outdir=%WORKSPACE_FOLDER%/build",
+        "%DOC%"
+      ],
+      "env": {
+        "TEXINPUTS": "%WORKSPACE_FOLDER%/styles//:"
+      }
+    }
+  ],
+  "latex-workshop.latex.outDir": "%WORKSPACE_FOLDER%/build",
+  "latex-workshop.latex.rootFile.doNotPrompt": true
+}

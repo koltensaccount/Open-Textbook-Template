@@ -1,0 +1,40 @@
+% ============================================================================
+% book.tex — Main Entry Point for Your Textbook
+% ----------------------------------------------------------------------------
+% Switch `oneside` to `twoside` when preparing a double-sided print edition.
+% Remove `plots` if you do not use PGFPlots (faster compile).
+% ============================================================================
+\documentclass[oneside,plots]{textbook}
+
+\addbibresource{references.bib}
+
+\begin{document}
+
+% --- Frontmatter (Roman page numbers: title, copyright, preface, notation, TOC) ---
+\frontmatter
+\input{frontmatter/titlepage}
+\input{frontmatter/preface}
+\input{frontmatter/notation}
+\clearpage
+\tableofcontents
+% Uncomment if you want Lists of Figures / Tables in the frontmatter:
+% \listoffigures
+% \listoftables
+
+% --- Mainmatter (Arabic page numbers: parts & chapters) ---
+\mainmatter
+\part{Foundations}
+\input{chapters/ch01-getting-started}
+\input{chapters/ch02-math-plots-code}
+
+% --- Appendices (automatically styled as APPENDIX A, B, ...) ---
+\appendix
+\input{appendices/appA-reference}
+
+% --- Backmatter (Selected Answers, Bibliography, & Index) ---
+\backmatter
+\input{backmatter/solutions}
+\printbibliography[heading=bibintoc, title={References}]
+\printindex
+
+\end{document}

@@ -1,0 +1,79 @@
+\chapter{Plots, Tables, and Algorithms}
+\label{ch:plots-tables-code}
+
+\begin{chapteroverview}
+  \item Plot analytical and numerical curves with the shared \code{textbookplot} preset.
+  \item Format scientific data tables with \code{booktabs} and \code{siunitx}.
+  \item Typeset clean algorithm listings with \code{listings}.
+\end{chapteroverview}
+
+\section{Vector Plots and Shared Figure Numbering}
+\label{sec:plots}
+
+Main-column figures and margin figures share the same \code{figure} counter, so \cref{fig:damped-oscillation} continues seamlessly after \cref{fig:span-r2}.\MarginNote[0pt]{Add \code{[plots]} to \code{\textbackslash documentclass} to enable \code{pgfplots} and the \code{textbookplot} preset.}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      textbookplot,
+      xmin=0, xmax=6.28,
+      ymin=-1.25, ymax=1.25,
+      xlabel={$t$ (\unit{\second})},
+      ylabel={$y(t)$},
+      legend pos=north east
+    ]
+      \addplot[Primary, line width=1.2pt, samples=120, domain=0:6.28] {sin(deg(x))};
+      \addlegendentry{$\sin(t)$}
+      \addplot[Secondary, line width=1.2pt, dashed, samples=120, domain=0:6.28] {exp(-0.25*x)*sin(deg(x))};
+      \addlegendentry{$e^{-0.25t}\sin(t)$}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Undamped and damped harmonic responses styled with \code{textbookplot}.}
+  \label{fig:damped-oscillation}
+\end{figure}
+
+\section{Publication-Grade Tables}
+\label{sec:tables}
+
+Use \code{booktabs} rules and \code{siunitx} \code{S}-columns for numerical data (\cref{tab:damping}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Decay envelope $e^{-\zeta t}$ at selected times for $\zeta = \qty{0.25}{\per\second}$.}
+  \label{tab:damping}
+  \begin{tabular}{@{}S[table-format=1.1] S[table-format=1.4] S[table-format=-1.4]@{}}
+    \toprule
+    {\sffamily\bfseries Time $t$ (\unit{\second})} & {\sffamily\bfseries Envelope $e^{-0.25t}$} & {\sffamily\bfseries Displacement $y(t)$} \\
+    \midrule
+    0.0 & 1.0000 &  0.0000 \\
+    1.5 & 0.6873 &  0.6856 \\
+    3.0 & 0.4724 &  0.0667 \\
+    4.5 & 0.3247 & -0.3174 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Code and Algorithm Listings}
+\label{sec:code}
+
+For numerical methods or CS textbooks, use \code{lstlisting} to include clean, syntax-highlighted code with automatic line numbers.
+
+\begin{lstlisting}[language=Python, caption={Power iteration for the dominant eigenvalue of a matrix $A$.}, label={lst:power-iter}]
+import numpy as np
+
+def power_iteration(A, num_steps=50):
+    v = np.ones(A.shape[1])
+    v = v / np.linalg.norm(v)
+    for _ in range(num_steps):
+        w = A @ v
+        v = w / np.linalg.norm(w)
+    eigenvalue = v @ (A @ v)
+    return eigenvalue, v
+\end{lstlisting}
+
+\begin{exercises}
+\begin{exercise}[exer:ch2-1]
+Modify \cref{lst:power-iter} to stop early once $\|A\vect{v} - \lambda\vect{v}\|_2 < 10^{-8}$.
+\end{exercise}
+\end{exercises}
