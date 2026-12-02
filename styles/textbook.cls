@@ -14,9 +14,11 @@
 
 \newif\iftb@twoside
 \newif\iftb@plots
+\newif\iftb@kolten
 \DeclareOption{oneside}{\tb@twosidefalse\PassOptionsToClass{oneside}{book}}
 \DeclareOption{twoside}{\tb@twosidetrue\PassOptionsToClass{twoside,openright}{book}}
 \DeclareOption{plots}{\tb@plotstrue}
+\DeclareOption{kolten}{\tb@koltentrue}
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{book}}
 \ExecuteOptions{oneside}
 \ProcessOptions\relax
@@ -81,6 +83,38 @@
 \definecolor{PineTint}{HTML}{EFF6F4}   % Soft Pine Wash
 \definecolor{RuleGray}{HTML}{C4CBD4}   % Cool Hairline
 \colorlet{Link}{Primary}
+
+% Theme switcher (supports default `oxford` and easter-egg `kolten` suite)
+\newcommand{\tb@apply@kolten}{%
+  \definecolor{Primary}{HTML}{1D4B5C}%   % Deep Petrol Cerulean (9.49:1 AAA)
+  \definecolor{Secondary}{HTML}{9B261E}% % Venetian Crimson (7.81:1 AAA)
+  \definecolor{Tertiary}{HTML}{8A5409}%  % Burnished Amber-Ochre (6.26:1 AA+)
+  \definecolor{Charcoal}{HTML}{1F1D1B}%  % Warm Espresso Charcoal (16.8:1 AAA)
+  \definecolor{MutedText}{HTML}{59534D}% % Warm Umber Graphite (7.58:1 AAA)
+  \definecolor{SoftTint}{HTML}{EFF4F5}%  % Pale Cerulean Mist
+  \definecolor{WarmTint}{HTML}{FBF2EE}%  % Warm Crimson-Cream
+  \definecolor{WarmPaper}{HTML}{FAF8F4}% % Warm Cover Paper
+  \definecolor{PineTint}{HTML}{FAF5E8}%  % Soft Ochre Parchment
+  \definecolor{RuleGray}{HTML}{D4CBC1}%  % Warm Linen Hairline
+  \colorlet{Link}{Primary}%
+}
+
+\newcommand{\UseTheme}[1]{%
+  \def\tb@tmp{#1}%
+  \def\tb@k{kolten}%
+  \def\tb@K{Kolten}%
+  \ifx\tb@tmp\tb@k
+    \tb@koltentrue
+    \tb@apply@kolten
+  \else\ifx\tb@tmp\tb@K
+    \tb@koltentrue
+    \tb@apply@kolten
+  \fi\fi
+}
+
+\iftb@kolten
+  \tb@apply@kolten
+\fi
 
 % ----------------------------------------------------------------------------
 % 3. Math & Unified OpenType Typography (STIX Two + Sans + JetBrains Mono)
@@ -665,22 +699,34 @@
     \keys_set:nn { tb/book } { #1 }
   }
 
-\NewDocumentCommand{\MakeBookCover}{O{swiss-band}}
+\NewDocumentCommand{\MakeBookCover}{o}
   {
     \begin{titlepage}
       \thispagestyle{empty}
-      \str_case:nnF { #1 }
+      \IfNoValueTF{#1}
         {
-          {swiss-band}      { \tb_cover_swissband: }
-          {geometric-field} { \tb_cover_geometricfield: }
-          {classic-press}   { \tb_cover_classicpress: }
-          {spine-stripe}    { \tb_cover_spinestripe: }
-          {artwork-frame}   { \tb_cover_artworkframe: }
-          {minimal}         { \tb_cover_minimal: }
+          \iftb@kolten
+            \tb_cover_kolten:
+          \else
+            \tb_cover_swissband:
+          \fi
         }
         {
-          \PackageError{textbook}{Unknown~cover~style~'#1'}{%
-            Choose~one~of:~swiss-band,~geometric-field,~classic-press,~spine-stripe,~artwork-frame,~or~minimal.}
+          \str_case:nnF { #1 }
+            {
+              {swiss-band}      { \tb_cover_swissband: }
+              {geometric-field} { \tb_cover_geometricfield: }
+              {classic-press}   { \tb_cover_classicpress: }
+              {spine-stripe}    { \tb_cover_spinestripe: }
+              {artwork-frame}   { \tb_cover_artworkframe: }
+              {minimal}         { \tb_cover_minimal: }
+              {kolten}          { \tb_cover_kolten: }
+              {Kolten}          { \tb_cover_kolten: }
+            }
+            {
+              \PackageError{textbook}{Unknown~cover~style~'#1'}{%
+                Choose~one~of:~swiss-band,~geometric-field,~classic-press,~spine-stripe,~artwork-frame,~or~minimal.}
+            }
         }
       \mbox{}
     \end{titlepage}
@@ -896,6 +942,74 @@
       \node[anchor=south~west, text=MutedText, font=\sffamily\small]
         at ([xshift=1.1in, yshift=1.2in]current~page.south~west)
         {\tl_use:N \l_tb_affiliation_tl \tl_if_empty:NF \l_tb_imprint_tl {\quad\textbullet\quad \tl_use:N \l_tb_imprint_tl}};
+    \end{tikzpicture}
+  }
+
+% Easter-egg cover: Phaidon / MIT Press Dual-Monolith Gallery Edition over Kolten's signature tapestry
+\cs_new_protected:Nn \tb_cover_kolten:
+  {
+    \definecolor{KoltenPlaque}{HTML}{181513}
+    \definecolor{KoltenIvory}{HTML}{FAF7F2}
+    \definecolor{KoltenCream}{HTML}{DDD5CA}
+    \definecolor{KoltenGold}{HTML}{E5A93C}
+    \definecolor{KoltenMuted}{HTML}{B5ACA2}
+    \begin{tikzpicture}[remember~picture, overlay]
+      % Full-bleed blurred tapestry backdrop (graceful fallback if image absent)
+      \IfFileExists{styles/kolten-backdrop.jpg}
+        {
+          \node[anchor=center, inner~sep=0pt]
+            at (current~page.center)
+            {\includegraphics[width=\paperwidth, height=\paperheight]{styles/kolten-backdrop.jpg}};
+        }
+        {
+          \fill[Primary!65!black] (current~page.south~west) rectangle (current~page.north~east);
+        }
+      % Outer architectural grid hairline
+      \draw[KoltenIvory, opacity=0.24, line~width=0.5pt]
+        ([xshift=0.55in, yshift=0.55in]current~page.south~west) rectangle
+        ([xshift=-0.55in, yshift=-0.55in]current~page.north~east);
+      % Upper Title Monolith (y = -0.85in to -4.35in)
+      \fill[KoltenPlaque, fill~opacity=0.94]
+        ([xshift=0.55in, yshift=-0.85in]current~page.north~west) rectangle
+        ([xshift=-0.55in, yshift=-4.35in]current~page.north~east);
+      % Crisp 2.2pt Burnished Gold top bar
+      \fill[KoltenGold]
+        ([xshift=0.55in, yshift=-0.85in]current~page.north~west) rectangle
+        ([xshift=-0.55in, yshift=-0.88in]current~page.north~east);
+      % Subtle ivory hairline frame on left/right/bottom of monolith
+      \draw[KoltenIvory, opacity=0.20, line~width=0.5pt]
+        ([xshift=0.55in, yshift=-0.88in]current~page.north~west) --
+        ([xshift=0.55in, yshift=-4.35in]current~page.north~west) --
+        ([xshift=-0.55in, yshift=-4.35in]current~page.north~east) --
+        ([xshift=-0.55in, yshift=-0.88in]current~page.north~east);
+      % Series kicker, display title, and italic serif subtitle (dynamically positioned)
+      \node[anchor=north~west, text=KoltenGold, font=\sffamily\bfseries\footnotesize]
+        at ([xshift=1.05in, yshift=-1.22in]current~page.north~west)
+        {\MakeUppercase{\tl_use:N \l_tb_series_tl}};
+      \node[anchor=north~west, text=KoltenIvory, align=left, text~width=6.25in,
+            font=\sffamily\bfseries\fontsize{33}{39}\selectfont] (ktitle)
+        at ([xshift=1.05in, yshift=-1.65in]current~page.north~west)
+        {\tl_use:N \l_tb_title_tl};
+      \node[anchor=north~west, text=KoltenCream, align=left, text~width=5.90in,
+            font=\rmfamily\itshape\large]
+        at ([yshift=-0.28in]ktitle.south~west)
+        {\tl_use:N \l_tb_subtitle_tl};
+      % Lower Author & Colophon Plinth (y = 0.55in to 1.80in from bottom)
+      \fill[KoltenPlaque, fill~opacity=0.94]
+        ([xshift=0.55in, yshift=0.55in]current~page.south~west) rectangle
+        ([xshift=-0.55in, yshift=1.80in]current~page.south~east);
+      \draw[KoltenIvory, opacity=0.20, line~width=0.5pt]
+        ([xshift=0.55in, yshift=0.55in]current~page.south~west) rectangle
+        ([xshift=-0.55in, yshift=1.80in]current~page.south~east);
+      \node[anchor=west, text=KoltenIvory, font=\sffamily\bfseries\Large]
+        at ([xshift=1.05in, yshift=1.34in]current~page.south~west)
+        {\tl_use:N \l_tb_author_tl};
+      \node[anchor=west, text=KoltenMuted, font=\sffamily\small]
+        at ([xshift=1.05in, yshift=0.90in]current~page.south~west)
+        {\tl_use:N \l_tb_affiliation_tl};
+      \node[anchor=east, text=KoltenGold, font=\sffamily\bfseries\footnotesize]
+        at ([xshift=-1.05in, yshift=0.90in]current~page.south~east)
+        {\MakeUppercase{\tl_use:N \l_tb_imprint_tl}};
     \end{tikzpicture}
   }
 \ExplSyntaxOff
