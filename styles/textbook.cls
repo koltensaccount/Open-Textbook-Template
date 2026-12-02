@@ -77,6 +77,7 @@
 \definecolor{MutedText}{HTML}{525C68}  % Slate Graphite (6.8:1 AA+)
 \definecolor{SoftTint}{HTML}{EEF2F6}   % Paper Slate Wash
 \definecolor{WarmTint}{HTML}{FAF5F0}   % Warm Paper Wash
+\definecolor{WarmPaper}{HTML}{FAF9F6}  % Warm Cover Paper
 \definecolor{PineTint}{HTML}{EFF6F4}   % Soft Pine Wash
 \definecolor{RuleGray}{HTML}{C4CBD4}   % Cool Hairline
 \colorlet{Link}{Primary}
@@ -628,5 +629,275 @@
   \addcontentsline{toc}{chapter}{#1}%
   \markboth{#1}{#1}%
 }
+
+% ----------------------------------------------------------------------------
+% 11. Selectable Theme-Synced Cover System (\BookSetup + \MakeBookCover)
+% ----------------------------------------------------------------------------
+\ExplSyntaxOn
+\tl_new:N \l_tb_series_tl
+\tl_new:N \l_tb_title_tl
+\tl_new:N \l_tb_subtitle_tl
+\tl_new:N \l_tb_author_tl
+\tl_new:N \l_tb_affiliation_tl
+\tl_new:N \l_tb_imprint_tl
+\tl_new:N \l_tb_artwork_tl
+
+\keys_define:nn { tb/book }
+  {
+    series      .tl_set:N  = \l_tb_series_tl,
+    series      .initial:n = {Open~Textbook~Series~\quad\textbullet\quad~First~Edition},
+    title       .tl_set:N  = \l_tb_title_tl,
+    title       .initial:n = {Untitled~Textbook},
+    subtitle    .tl_set:N  = \l_tb_subtitle_tl,
+    subtitle    .initial:n = {},
+    author      .tl_set:N  = \l_tb_author_tl,
+    author      .initial:n = {Author~Name},
+    affiliation .tl_set:N  = \l_tb_affiliation_tl,
+    affiliation .initial:n = {},
+    imprint     .tl_set:N  = \l_tb_imprint_tl,
+    imprint     .initial:n = {\the\year},
+    artwork     .tl_set:N  = \l_tb_artwork_tl,
+    artwork     .initial:n = {},
+  }
+
+\NewDocumentCommand{\BookSetup}{m}
+  {
+    \keys_set:nn { tb/book } { #1 }
+  }
+
+\NewDocumentCommand{\MakeBookCover}{O{swiss-band}}
+  {
+    \begin{titlepage}
+      \thispagestyle{empty}
+      \str_case:nnF { #1 }
+        {
+          {swiss-band}      { \tb_cover_swissband: }
+          {geometric-field} { \tb_cover_geometricfield: }
+          {classic-press}   { \tb_cover_classicpress: }
+          {spine-stripe}    { \tb_cover_spinestripe: }
+          {artwork-frame}   { \tb_cover_artworkframe: }
+          {minimal}         { \tb_cover_minimal: }
+        }
+        {
+          \PackageError{textbook}{Unknown~cover~style~'#1'}{%
+            Choose~one~of:~swiss-band,~geometric-field,~classic-press,~spine-stripe,~artwork-frame,~or~minimal.}
+        }
+      \mbox{}
+    \end{titlepage}
+  }
+
+\cs_new_protected:Nn \tb_cover_swissband:
+  {
+    \begin{tikzpicture}[remember~picture, overlay]
+      \fill[WarmPaper] (current~page.south~west) rectangle (current~page.north~east);
+      \fill[Primary] (current~page.north~west) rectangle ([yshift=-4.9in]current~page.north~east);
+      \fill[Secondary] ([yshift=-4.9in]current~page.north~west) rectangle ([yshift=-4.98in]current~page.north~east);
+      \begin{scope}[opacity=0.10, white, line~width=0.5pt]
+        \foreach \x in {0,0.4,...,2.4} {
+          \draw ([xshift=-\x in, yshift=-0.6in]current~page.north~east) -- ([xshift=-\x in, yshift=-4.3in]current~page.north~east);
+        }
+        \foreach \y in {0.6,1.0,...,4.2} {
+          \draw ([xshift=-2.4in, yshift=-\y in]current~page.north~east) -- ([xshift=-0.4in, yshift=-\y in]current~page.north~east);
+        }
+      \end{scope}
+      \node[anchor=north~west, text=SoftTint!85, font=\sffamily\bfseries\footnotesize]
+        at ([xshift=1.0in, yshift=-0.95in]current~page.north~west)
+        {\MakeUppercase{\tl_use:N \l_tb_series_tl}};
+      \node[anchor=north~west, text=white, align=left, text~width=6.2in,
+            font=\sffamily\bfseries\fontsize{32}{38}\selectfont]
+        at ([xshift=1.0in, yshift=-1.65in]current~page.north~west)
+        {\tl_use:N \l_tb_title_tl};
+      \node[anchor=north~west, text=SoftTint!85, align=left, text~width=5.6in,
+            font=\sffamily\large]
+        at ([xshift=1.0in, yshift=-3.35in]current~page.north~west)
+        {\tl_use:N \l_tb_subtitle_tl};
+      \node[anchor=north~west, text=Charcoal, font=\sffamily\bfseries\Large]
+        at ([xshift=1.0in, yshift=-5.65in]current~page.north~west)
+        {\tl_use:N \l_tb_author_tl};
+      \node[anchor=north~west, text=MutedText, font=\sffamily\normalsize]
+        at ([xshift=1.0in, yshift=-6.12in]current~page.north~west)
+        {\tl_use:N \l_tb_affiliation_tl};
+      \draw[RuleGray, line~width=0.6pt]
+        ([xshift=1.0in, yshift=1.25in]current~page.south~west) -- ([xshift=-1.0in, yshift=1.25in]current~page.south~east);
+      \node[anchor=west, text=Primary, font=\sffamily\bfseries\small]
+        at ([xshift=1.0in, yshift=0.9in]current~page.south~west)
+        {\MakeUppercase{\tl_use:N \l_tb_imprint_tl}};
+    \end{tikzpicture}
+  }
+
+\cs_new_protected:Nn \tb_cover_geometricfield:
+  {
+    \begin{tikzpicture}[remember~picture, overlay]
+      \fill[Primary!70!black] (current~page.south~west) rectangle (current~page.north~east);
+      \begin{scope}[shift={([xshift=4.6in, yshift=4.0in]current~page.south~west)}]
+        \foreach \a [count=\i] in {0.35, 0.55, 0.75, 0.95, 1.15, 1.35, 1.55, 1.75, 1.95} {
+          \draw[white, opacity={0.07 + 0.015*\i}, line~width=0.65pt, smooth, samples=140, domain=-5.2:4.6]
+            plot (\x, {\a*sin(deg(0.85*\x + 0.25*\i)) + 0.45*cos(deg(0.45*\x - 0.15*\i))});
+        }
+        \draw[Secondary!85!white, opacity=0.92, line~width=1.6pt, smooth, samples=160, domain=-5.2:4.6]
+          plot (\x, {1.25*sin(deg(0.85*\x + 1.0)) + 0.45*cos(deg(0.45*\x - 0.6))});
+        \draw[Tertiary!70!white, opacity=0.75, line~width=1.1pt, dashed, smooth, samples=140, domain=-5.2:4.6]
+          plot (\x, {0.85*sin(deg(0.85*\x + 2.0)) - 0.35*cos(deg(0.45*\x))});
+      \end{scope}
+      \node[anchor=north~west, text=Secondary!65!white, font=\sffamily\bfseries\footnotesize]
+        at ([xshift=1.0in, yshift=-1.0in]current~page.north~west)
+        {\MakeUppercase{\tl_use:N \l_tb_series_tl}};
+      \node[anchor=north~west, text=white, align=left, text~width=6.3in,
+            font=\sffamily\bfseries\fontsize{34}{40}\selectfont]
+        at ([xshift=1.0in, yshift=-1.6in]current~page.north~west)
+        {\tl_use:N \l_tb_title_tl};
+      \node[anchor=north~west, text=SoftTint!80, align=left, text~width=5.4in,
+            font=\sffamily\large]
+        at ([xshift=1.0in, yshift=-3.35in]current~page.north~west)
+        {\tl_use:N \l_tb_subtitle_tl};
+      \fill[Secondary] ([xshift=1.0in, yshift=-4.35in]current~page.north~west) rectangle ++(1.4in, -0.05in);
+      \node[anchor=south~west, text=white, font=\sffamily\bfseries\Large]
+        at ([xshift=1.0in, yshift=1.45in]current~page.south~west)
+        {\tl_use:N \l_tb_author_tl};
+      \node[anchor=south~west, text=SoftTint!70, font=\sffamily\small]
+        at ([xshift=1.0in, yshift=1.05in]current~page.south~west)
+        {\tl_use:N \l_tb_affiliation_tl \tl_if_empty:NF \l_tb_imprint_tl {\quad\textbullet\quad \tl_use:N \l_tb_imprint_tl}};
+    \end{tikzpicture}
+  }
+
+\cs_new_protected:Nn \tb_cover_classicpress:
+  {
+    \begin{tikzpicture}[remember~picture, overlay]
+      \fill[Primary] (current~page.south~west) rectangle (current~page.north~east);
+      \draw[SoftTint!35, line~width=0.8pt]
+        ([xshift=0.65in, yshift=0.65in]current~page.south~west) rectangle
+        ([xshift=-0.65in, yshift=-0.65in]current~page.north~east);
+      \draw[SoftTint!20, line~width=0.4pt]
+        ([xshift=0.75in, yshift=0.75in]current~page.south~west) rectangle
+        ([xshift=-0.75in, yshift=-0.75in]current~page.north~east);
+      \node[anchor=north, text=SoftTint!80, font=\rmfamily\scshape\normalsize]
+        at ([yshift=-1.45in]current~page.north)
+        {\tl_use:N \l_tb_series_tl};
+      \draw[Secondary!80!white, line~width=1pt]
+        ([xshift=-1.1in, yshift=-2.05in]current~page.north) -- ([xshift=1.1in, yshift=-2.05in]current~page.north);
+      \node[anchor=north, text=white, align=center, text~width=6.0in,
+            font=\rmfamily\bfseries\fontsize{34}{42}\selectfont]
+        at ([yshift=-2.65in]current~page.north)
+        {\tl_use:N \l_tb_title_tl};
+      \node[anchor=north, text=SoftTint!85, align=center, text~width=5.4in,
+            font=\rmfamily\itshape\Large]
+        at ([yshift=-4.65in]current~page.north)
+        {\tl_use:N \l_tb_subtitle_tl};
+      \fill[Secondary!85!white] ([yshift=-5.95in]current~page.north) ++(0,0.08in) -- ++(0.08in,-0.08in) -- ++(-0.08in,-0.08in) -- ++(-0.08in,0.08in) -- cycle;
+      \node[anchor=south, text=white, font=\rmfamily\scshape\Large]
+        at ([yshift=2.25in]current~page.south)
+        {\tl_use:N \l_tb_author_tl};
+      \node[anchor=south, text=SoftTint!70, font=\rmfamily\small]
+        at ([yshift=1.35in]current~page.south)
+        {\tl_use:N \l_tb_imprint_tl};
+    \end{tikzpicture}
+  }
+
+\cs_new_protected:Nn \tb_cover_spinestripe:
+  {
+    \begin{tikzpicture}[remember~picture, overlay]
+      \fill[WarmPaper] (current~page.south~west) rectangle (current~page.north~east);
+      \fill[Primary] (current~page.south~west) rectangle ([xshift=1.35in]current~page.north~west);
+      \fill[Secondary] ([xshift=1.35in]current~page.south~west) rectangle ([xshift=1.42in]current~page.north~west);
+      \node[rotate=90, anchor=west, text=SoftTint!80, font=\sffamily\bfseries\footnotesize]
+        at ([xshift=0.68in, yshift=1.1in]current~page.south~west)
+        {\MakeUppercase{\tl_use:N \l_tb_series_tl}};
+      \node[anchor=north~west, text=Primary, font=\sffamily\bfseries\small]
+        at ([xshift=2.1in, yshift=-1.45in]current~page.north~west)
+        {\MakeUppercase{\tl_use:N \l_tb_imprint_tl}};
+      \node[anchor=north~west, text=Charcoal, align=left, text~width=5.4in,
+            font=\sffamily\bfseries\fontsize{36}{42}\selectfont]
+        at ([xshift=2.1in, yshift=-2.05in]current~page.north~west)
+        {\tl_use:N \l_tb_title_tl};
+      \node[anchor=north~west, text=MutedText, align=left, text~width=5.0in,
+            font=\sffamily\large]
+        at ([xshift=2.1in, yshift=-4.55in]current~page.north~west)
+        {\tl_use:N \l_tb_subtitle_tl};
+      \draw[RuleGray, line~width=0.8pt]
+        ([xshift=2.1in, yshift=-5.65in]current~page.north~west) -- ([xshift=-0.9in, yshift=-5.65in]current~page.north~east);
+      \node[anchor=south~west, text=Charcoal, font=\sffamily\bfseries\Large]
+        at ([xshift=2.1in, yshift=1.55in]current~page.south~west)
+        {\tl_use:N \l_tb_author_tl};
+      \node[anchor=south~west, text=MutedText, font=\sffamily\normalsize]
+        at ([xshift=2.1in, yshift=1.12in]current~page.south~west)
+        {\tl_use:N \l_tb_affiliation_tl};
+    \end{tikzpicture}
+  }
+
+\cs_new_protected:Nn \tb_cover_artworkframe:
+  {
+    \begin{tikzpicture}[remember~picture, overlay]
+      \fill[white] (current~page.south~west) rectangle (current~page.north~east);
+      \node[anchor=north~west, text=Primary, font=\sffamily\bfseries\footnotesize]
+        at ([xshift=0.95in, yshift=-0.95in]current~page.north~west)
+        {\MakeUppercase{\tl_use:N \l_tb_series_tl}};
+      \node[anchor=north~west, text=Charcoal, align=left, text~width=6.6in,
+            font=\sffamily\bfseries\fontsize{32}{38}\selectfont]
+        at ([xshift=0.95in, yshift=-1.45in]current~page.north~west)
+        {\tl_use:N \l_tb_title_tl};
+      \node[anchor=north~west, text=MutedText, align=left, text~width=6.2in,
+            font=\sffamily\large]
+        at ([xshift=0.95in, yshift=-2.45in]current~page.north~west)
+        {\tl_use:N \l_tb_subtitle_tl};
+      \node[anchor=north~west, text=Charcoal, font=\sffamily\bfseries\normalsize]
+        at ([xshift=0.95in, yshift=-3.35in]current~page.north~west)
+        {\tl_use:N \l_tb_author_tl \tl_if_empty:NF \l_tb_affiliation_tl {\quad{\normalfont\color{MutedText}\textbullet\quad \tl_use:N \l_tb_affiliation_tl}}};
+      \fill[SoftTint] ([xshift=0.95in, yshift=1.05in]current~page.south~west) rectangle ([xshift=-0.95in, yshift=6.65in]current~page.south~east);
+      \draw[RuleGray, line~width=0.8pt] ([xshift=0.95in, yshift=1.05in]current~page.south~west) rectangle ([xshift=-0.95in, yshift=6.65in]current~page.south~east);
+      \begin{scope}
+        \clip ([xshift=0.95in, yshift=1.05in]current~page.south~west) rectangle ([xshift=-0.95in, yshift=6.65in]current~page.south~east);
+        \tl_if_empty:NTF \l_tb_artwork_tl
+          {
+            \begin{scope}[shift={([xshift=4.25in, yshift=3.85in]current~page.south~west)}]
+              \foreach \r [count=\i] in {0.4, 0.8, 1.2, 1.6, 2.0, 2.4, 2.8, 3.2, 3.6} {
+                \draw[Primary, opacity={0.12 + 0.04*\i}, line~width=0.8pt, rotate=18]
+                  (0,0) ellipse ({\r*1.15 in} and {\r*0.58 in});
+              }
+              \draw[Secondary, line~width=2pt, smooth]
+                plot coordinates {(-2.7in, 1.7in) (-1.7in, 1.0in) (-0.9in, 0.45in) (-0.35in, 0.15in) (0,0)};
+              \foreach \pt in {(-2.7in, 1.7in), (-1.7in, 1.0in), (-0.9in, 0.45in), (-0.35in, 0.15in), (0,0)} {
+                \fill[Secondary] \pt circle (3.5pt);
+              }
+              \draw[Tertiary, line~width=1.1pt, dashed, rotate=18] (-3.2in,0) -- (3.2in,0);
+              \draw[Tertiary, line~width=1.1pt, dashed, rotate=18] (0,-2.1in) -- (0,2.1in);
+            \end{scope}
+          }
+          {
+            \node[anchor=center, inner~sep=0pt]
+              at ([xshift=4.25in, yshift=3.85in]current~page.south~west)
+              {\includegraphics[width=6.6in, height=5.6in, keepaspectratio]{\tl_use:N \l_tb_artwork_tl}};
+          }
+      \end{scope}
+      \node[anchor=north~west, text=MutedText, font=\sffamily\footnotesize]
+        at ([xshift=0.95in, yshift=0.82in]current~page.south~west)
+        {\tl_use:N \l_tb_imprint_tl};
+    \end{tikzpicture}
+  }
+
+\cs_new_protected:Nn \tb_cover_minimal:
+  {
+    \begin{tikzpicture}[remember~picture, overlay]
+      \fill[white] (current~page.south~west) rectangle (current~page.north~east);
+      \node[anchor=north~west, text=Primary, font=\sffamily\bfseries\footnotesize]
+        at ([xshift=1.1in, yshift=-1.4in]current~page.north~west)
+        {\MakeUppercase{\tl_use:N \l_tb_series_tl}};
+      \node[anchor=north~west, text=Charcoal, align=left, text~width=6.2in,
+            font=\sffamily\bfseries\fontsize{30}{36}\selectfont]
+        at ([xshift=1.1in, yshift=-1.95in]current~page.north~west)
+        {\tl_use:N \l_tb_title_tl};
+      \node[anchor=north~west, text=MutedText, align=left, text~width=5.8in,
+            font=\sffamily\large]
+        at ([xshift=1.1in, yshift=-3.45in]current~page.north~west)
+        {\tl_use:N \l_tb_subtitle_tl};
+      \fill[Primary] ([xshift=1.1in, yshift=-4.35in]current~page.north~west) rectangle ++(1.4in, -0.04in);
+      \node[anchor=south~west, text=Charcoal, font=\sffamily\bfseries\normalsize]
+        at ([xshift=1.1in, yshift=1.55in]current~page.south~west)
+        {\tl_use:N \l_tb_author_tl};
+      \node[anchor=south~west, text=MutedText, font=\sffamily\small]
+        at ([xshift=1.1in, yshift=1.2in]current~page.south~west)
+        {\tl_use:N \l_tb_affiliation_tl \tl_if_empty:NF \l_tb_imprint_tl {\quad\textbullet\quad \tl_use:N \l_tb_imprint_tl}};
+    \end{tikzpicture}
+  }
+\ExplSyntaxOff
 
 \endinput

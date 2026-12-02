@@ -54,7 +54,7 @@ Open-Textbook-Template/
 
 ## What's Included Out of the Box
 
-- **Real Book Structure:** Editorial title page, copyright/colophon, preface, notation table, automatic table of contents, `\part` dividers, `\chapter`/`\section` hooks (`titlesec`), appendices, selected answers, BibLaTeX bibliography (`references.bib`), and automatic 2-column index (`\index{...}`).
+- **Real Book Structure:** 6 selectable theme-synced covers (`swiss-band`, `geometric-field`, `classic-press`, `spine-stripe`, `artwork-frame`, `minimal`), copyright/colophon, preface, quick command reference, automatic table of contents, `\part` dividers, `\chapter`/`\section` hooks (`titlesec`), appendices, selected answers, BibLaTeX bibliography (`references.bib`), and automatic 2-column index (`\index{...}`).
 - **Publication Typography:** Unified `STIX Two Text` + `STIX Two Math` + `Helvetica Neue` + `JetBrains Mono` stack with `microtype` and automatic fallbacks (`TeX Gyre Termes/Heros/Cursor`) on Linux/Windows/Overleaf.
 - **Screen & Print Modes:** Change `oneside` to `twoside` in `book.tex` for mirrored double-sided print margins.
 - **Pedagogical Environments:** `chapteroverview`, `definition`, `theorem`, `lemma`, `proposition`, `corollary`, `proof`, `example` + `\solution`, `takeaway`, `pitfall`, `remark`, and end-of-chapter `exercises` / `exercise` + `\hint`.

@@ -1,25 +1,27 @@
-% --- Editorial Title Page ---
-\begin{titlepage}
-  \newgeometry{left=1.1in, right=1.1in, top=1.4in, bottom=1.1in}
-  \thispagestyle{empty}
-  \setlength{\parindent}{0pt}\raggedright
+% ============================================================================
+% Book Metadata & Selectable Cover
+% ----------------------------------------------------------------------------
+% Switch the cover style by changing the option in \MakeBookCover[...]:
+%   swiss-band      (default — Oxford Ink top block + Sienna accent rule)
+%   geometric-field (deep navy full-bleed with procedural vector wave art)
+%   classic-press   (cloth-bound serif monograph with double hairline frame)
+%   spine-stripe    (warm paper with full-bleed left navy spine band)
+%   artwork-frame   (clean header + framed artwork window; set `artwork=...`)
+%   minimal         (clean editorial white)
+%
+% All covers automatically inherit your color palette from styles/textbook.cls.
+% ============================================================================
+\BookSetup{
+  series      = {Open Textbook Template \quad\textbullet\quad Live Author's Guide},
+  title       = {The Open Textbook Handbook},
+  subtitle    = {How to Write, Format, Customize, and Publish Your Own Textbook with This Repository},
+  author      = {Your Name Here},
+  affiliation = {Department or Organization},
+  imprint     = {Open Textbook Press \quad\textbullet\quad \the\year},
+  % artwork   = {cover-art.png}, % Optional image for `artwork-frame` cover
+}
 
-  {\sffamily\bfseries\small\color{Primary}\MakeUppercase{Open Textbook Template \quad\textbullet\quad Live Author's Guide}}\par
-  \vspace{16pt}
-  {\sffamily\bfseries\fontsize{30}{36}\selectfont\color{Charcoal}The Open Textbook Handbook\par}
-  \vspace{10pt}
-  {\sffamily\large\color{MutedText}How to Write, Format, Customize, and Publish Your Own Textbook with This Repository\par}
-  \vspace{20pt}
-  {\color{Primary}\rule{3.5cm}{2pt}}\par
-
-  \vfill
-  {\sffamily\bfseries\normalsize\color{Charcoal}Your Name Here}\par
-  \vspace{3pt}
-  {\sffamily\small\color{MutedText}Department or Organization \quad\textbullet\quad Edit in \texttt{frontmatter/titlepage.tex}}\par
-  \vspace{6pt}
-  {\sffamily\footnotesize\color{MutedText}\today}\par
-  \restoregeometry
-\end{titlepage}
+\MakeBookCover[swiss-band]
 
 % --- Copyright & Colophon Page ---
 \clearpage

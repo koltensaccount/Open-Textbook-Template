@@ -3,6 +3,20 @@
 
 Everything visual lives in a single file: \code{styles/textbook.cls}. You never have to hunt through a maze of nested style sheets to change the look of your book.
 
+\section{Switching Cover Styles}
+\label{sec:custom-covers}
+
+Open \code{frontmatter/titlepage.tex}, edit your metadata in \code{\textbackslash BookSetup\{...\}}, and choose any built-in cover preset on the next line:
+\begin{lstlisting}[language={[LaTeX]TeX}, caption={All six theme-synced cover presets available via \texttt{\textbackslash MakeBookCover[...]}.}, label={lst:cover-presets}]
+\MakeBookCover[swiss-band]      % Oxford Ink top block + Sienna accent
+\MakeBookCover[geometric-field] % Full-bleed navy + procedural vector waves
+\MakeBookCover[classic-press]   % Cloth-bound serif with double frame
+\MakeBookCover[spine-stripe]    % Warm paper + full-bleed left spine band
+\MakeBookCover[artwork-frame]   % Framed artwork window (custom or vector)
+\MakeBookCover[minimal]         % Clean editorial white
+\end{lstlisting}
+Every preset inherits \code{Primary}, \code{Secondary}, \code{Tertiary}, and \code{SoftTint} directly from \code{styles/textbook.cls}, so changing your color palette automatically updates the cover.
+
 \section{Changing the Color Palette}
 \label{sec:custom-colors}
 
