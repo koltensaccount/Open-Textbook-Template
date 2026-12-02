@@ -1,14 +1,36 @@
-\chapter{Quick Mathematical Reference}
-\label{app:reference}
+\chapter{Customizing Colors, Fonts, and Geometry}
+\label{app:customization}
 
-Appendices are automatically numbered with letters (\textbf{APPENDIX A}, \textbf{APPENDIX B}, \dots) and reuse the exact same editorial chapter opener as the main chapters.
+Everything visual lives in a single file: \code{styles/textbook.cls}. You never have to hunt through a maze of nested style sheets to change the look of your book.
 
-\section{Useful Matrix Identities}
-\label{sec:matrix-identities}
+\section{Changing the Color Palette}
+\label{sec:custom-colors}
 
-For invertible matrices $A, B \in \R^{n\times n}$:
-\begin{align}
-  (AB)^\top &= B^\top A^\top, \\
-  (AB)^{-1} &= B^{-1} A^{-1}, \\
-  \det(AB)  &= \det(A)\det(B).
-\end{align}
+Open \code{styles/textbook.cls} around line~68 to swap the semantic palette. Every chapter kicker, section badge, callout box, hyperlink, and plot curve inherits these tokens automatically (\cref{tab:colors}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Canonical color tokens defined in \code{styles/textbook.cls}.}
+  \label{tab:colors}
+  \begin{tabular}{@{}l l p{2.4in}@{}}
+    \toprule
+    {\sffamily\bfseries Token} & {\sffamily\bfseries Default Hex} & {\sffamily\bfseries Used For} \\
+    \midrule
+    \code{Primary}   & \code{\#1B365D} & Chapter kickers, section badges, links, definitions \\
+    \code{Secondary} & \code{\#9E3A1E} & Worked examples, pitfalls, secondary plot series \\
+    \code{Tertiary}  & \code{\#2A6F5E} & Key takeaways, third plot series \\
+    \code{Charcoal}  & \code{\#22272E} & Body text, headings, theorems \\
+    \code{MutedText} & \code{\#525C68} & Running headers, captions, margin notes, remarks \\
+    \code{SoftTint}  & \code{\#EEF2F6} & Definition, theorem, and overview box fills \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Swapping Fonts or Page Margins}
+\label{sec:custom-fonts-margins}
+
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Fonts (\code{styles/textbook.cls}, lines~84--118):} The default stack pairs \emph{STIX Two Text} and \emph{STIX Two Math} with \emph{Helvetica Neue} and \emph{JetBrains Mono}, with automatic cross-platform fallbacks (\emph{TeX Gyre Termes/Heros/Cursor}) for Linux, Windows, and Overleaf.
+  \item \textbf{Margins (\code{styles/textbook.cls}, lines~30--62):} Adjust \code{left}, \code{right}, \code{marginparwidth}, or paper size (e.g.\ \code{a4paper} or \code{6in x 9in} trade paperback) in one \code{geometry} block.
+  \item \textbf{Custom Math Macros (\code{styles/textbook.cls}, lines~567--578):} Add your field's favorite shortcuts (like \code{\textbackslash vect}, \code{\textbackslash R}, \code{\textbackslash dd}) right at the bottom of the class file.
+\end{itemize}

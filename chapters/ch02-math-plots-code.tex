@@ -1,16 +1,59 @@
-\chapter{Plots, Tables, and Algorithms}
-\label{ch:plots-tables-code}
+\chapter{Formatting Options: Boxes, Math, Plots, and Tables}
+\label{ch:formatting-options}
 
 \begin{chapteroverview}
-  \item Plot analytical and numerical curves with the shared \code{textbookplot} preset.
-  \item Format scientific data tables with \code{booktabs} and \code{siunitx}.
-  \item Typeset clean algorithm listings with \code{listings}.
+  \item See every pedagogical callout box rendered live in one place.
+  \item Learn how cross-references, math, proofs, and worked examples behave.
+  \item Copy ready-made patterns for PGFPlots, \code{booktabs} tables, and code blocks.
 \end{chapteroverview}
 
-\section{Vector Plots and Shared Figure Numbering}
-\label{sec:plots}
+\section{Definitions, Theorems, Proofs, and Examples}
+\label{sec:math-boxes}
 
-Main-column figures and margin figures share the same \code{figure} counter, so \cref{fig:damped-oscillation} continues seamlessly after \cref{fig:span-r2}.\MarginNote[0pt]{Add \code{[plots]} to \code{\textbackslash documentclass} to enable \code{pgfplots} and the \code{textbookplot} preset.}
+All structured boxes share one print-safe editorial grammar: a soft tinted background, a crisp \qty{2.5}{pt} left accent bar, and a \qty{0.4}{pt} hairline border so boxes remain clearly bounded even on black-and-white laser printouts.
+
+\begin{definition}[Semantic Callout Environment][def:callout]
+Every box environment accepts two optional arguments: a \keyword{title} and a \keyword{label}. For example, \code{\textbackslash begin\{definition\}[Linear Span][def:span]} automatically steps the chapter-synced counter, styles the heading, and registers \code{def:span} for \code{\textbackslash cref}.
+\end{definition}
+
+\begin{theorem}[Shared Theorem Family][thm:family]
+The \code{theorem}, \code{lemma}, \code{proposition}, and \code{corollary} environments share one chapter-synchronized counter so readers can locate any numbered statement in sequential order, as in \cref{def:callout} and \cref{thm:family}.
+\end{theorem}
+
+\begin{proof}
+Because each environment calls \code{\textbackslash refstepcounter\{tbthm\}} and pairs with \code{cleveref}, citing \code{\textbackslash cref\{thm:family\}} automatically prints both the label name and number with a clickable link.
+\end{proof}
+
+\begin{example}[Writing a Worked Example with a Solution][ex:worked]
+Show how display mathematics and the inline \code{\textbackslash solution} marker render inside a warm-tinted \code{example} box:
+\begin{equation}
+  \label{eq:euler}
+  e^{i\pi} + 1 = 0.
+\end{equation}
+\solution Start your worked answer with \code{\textbackslash solution}. It inserts a crisp Sienna Ink label aligned flush with the body prose and lets you cross-reference \cref{eq:euler} or \cref{thm:family} cleanly.
+\end{example}
+
+\section{Pedagogical Callouts for Readers}
+\label{sec:pedagogical-callouts}
+
+Beyond formal mathematics, textbooks rely on quick visual cues to highlight core intuition, common mistakes, and brief asides:
+
+\begin{takeaway}
+Use \code{takeaway} (Deep Pine) at the end of a derivation to summarize the one idea a student should remember next week.
+\end{takeaway}
+
+\begin{pitfall}
+Use \code{pitfall} (Sienna Ink) to flag classic mistakes---sign errors, forgotten edge cases, or misapplied formulas.
+\end{pitfall}
+
+\begin{remark}
+Use \code{remark} (subtle graphite left bar, white background) for short historical notes, intuition, or optional commentary that should not feel as heavy as a theorem box.
+\end{remark}
+
+\section{Vector Plots and Scientific Tables}
+\label{sec:plots-and-tables}
+
+When \code{[plots]} is enabled in \code{book.tex}, you get the shared \code{textbookplot} PGFPlots style (\cref{fig:plot-showcase}) with muted dashed gridlines, clean left/bottom axes, and a colorblind-safe three-color cycle (\code{Primary}, \code{Secondary}, \code{Tertiary}).\MarginNote[0pt]{Notice that \cref{fig:plot-showcase} automatically continues numbering after \cref{fig:margin-demo} in Chapter~1.}
 
 \begin{figure}[htbp]
   \centering
@@ -24,56 +67,40 @@ Main-column figures and margin figures share the same \code{figure} counter, so 
       legend pos=north east
     ]
       \addplot[Primary, line width=1.2pt, samples=120, domain=0:6.28] {sin(deg(x))};
-      \addlegendentry{$\sin(t)$}
+      \addlegendentry{Primary (\code{Oxford Ink})}
       \addplot[Secondary, line width=1.2pt, dashed, samples=120, domain=0:6.28] {exp(-0.25*x)*sin(deg(x))};
-      \addlegendentry{$e^{-0.25t}\sin(t)$}
+      \addlegendentry{Secondary (\code{Sienna Ink})}
+      \addplot[Tertiary, line width=1.2pt, dotted, samples=120, domain=0:6.28] {0.65*cos(deg(x))};
+      \addlegendentry{Tertiary (\code{Deep Pine})}
     \end{axis}
   \end{tikzpicture}
-  \caption{Undamped and damped harmonic responses styled with \code{textbookplot}.}
-  \label{fig:damped-oscillation}
+  \caption{All three canonical plot colors rendered with \code{\textbackslash begin\{axis\}[textbookplot]}.}
+  \label{fig:plot-showcase}
 \end{figure}
 
-\section{Publication-Grade Tables}
-\label{sec:tables}
-
-Use \code{booktabs} rules and \code{siunitx} \code{S}-columns for numerical data (\cref{tab:damping}).
+For numerical data, pair \code{booktabs} rules with \code{siunitx} \code{S}-columns (\cref{tab:palette}) so units, decimal points, and minus signs align automatically.
 
 \begin{table}[htbp]
   \centering
-  \caption{Decay envelope $e^{-\zeta t}$ at selected times for $\zeta = \qty{0.25}{\per\second}$.}
-  \label{tab:damping}
-  \begin{tabular}{@{}S[table-format=1.1] S[table-format=1.4] S[table-format=-1.4]@{}}
+  \caption{Sample scientific table using \code{booktabs} and \code{siunitx} decimal alignment.}
+  \label{tab:palette}
+  \begin{tabular}{@{}l S[table-format=-2.2] S[table-format=-2.2]@{}}
     \toprule
-    {\sffamily\bfseries Time $t$ (\unit{\second})} & {\sffamily\bfseries Envelope $e^{-0.25t}$} & {\sffamily\bfseries Displacement $y(t)$} \\
+    {\sffamily\bfseries Case} & {\sffamily\bfseries Gain (\unit{\decibel})} & {\sffamily\bfseries Phase (\unit{\degree})} \\
     \midrule
-    0.0 & 1.0000 &  0.0000 \\
-    1.5 & 0.6873 &  0.6856 \\
-    3.0 & 0.4724 &  0.0667 \\
-    4.5 & 0.3247 & -0.3174 \\
+    Passband ($0.1\,f_c$) &  0.00 &  -5.71 \\
+    Cutoff ($f_c$)        & -3.01 & -45.00 \\
+    Stopband ($10\,f_c$)  & -20.04 & -84.29 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\section{Code and Algorithm Listings}
-\label{sec:code}
-
-For numerical methods or CS textbooks, use \code{lstlisting} to include clean, syntax-highlighted code with automatic line numbers.
-
-\begin{lstlisting}[language=Python, caption={Power iteration for the dominant eigenvalue of a matrix $A$.}, label={lst:power-iter}]
-import numpy as np
-
-def power_iteration(A, num_steps=50):
-    v = np.ones(A.shape[1])
-    v = v / np.linalg.norm(v)
-    for _ in range(num_steps):
-        w = A @ v
-        v = w / np.linalg.norm(w)
-    eigenvalue = v @ (A @ v)
-    return eigenvalue, v
-\end{lstlisting}
-
-\begin{exercises}
+\begin{exercises}[Try It Yourself]
 \begin{exercise}[exer:ch2-1]
-Modify \cref{lst:power-iter} to stop early once $\|A\vect{v} - \lambda\vect{v}\|_2 < 10^{-8}$.
+Add a \code{corollary} box right after \cref{thm:family}, give it a label, and cite it with \code{\textbackslash cref}.
+\end{exercise}
+
+\begin{exercise}[exer:ch2-2]
+Add a new citation to \code{references.bib}, cite it with \code{\textbackslash cite\{...\}}, and run \code{make} to watch the References chapter update automatically.
 \end{exercise}
 \end{exercises}

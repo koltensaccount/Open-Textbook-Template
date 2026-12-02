@@ -1,12 +1,13 @@
-\FrontChapter{Selected Answers to Exercises}
+\FrontChapter{Answers to ``Try It Yourself'' Exercises}
 
-\section*{Chapter \ref{ch:vector-spaces}}
+\section*{Chapter \ref{ch:getting-started}}
 \begin{itemize}[leftmargin=1.6em]
-  \item[\textbf{\ref{exer:ch1-1}.}] From $x = 2y - 3z$, every vector in $W$ has the form $y(2,1,0)^\top + z(-3,0,1)^\top$, so $W = \Span\{(2,1,0)^\top, (-3,0,1)^\top\}$.
-  \item[\textbf{\ref{exer:ch1-2}.}] $(0,0)^\top \notin S$ because $0 + 0 = 0 \neq 1$.
+  \item[\textbf{\ref{exer:ch1-1}.}] Once \code{\textbackslash input\{chapters/ch03-my-chapter\}} is added to \code{book.tex}, \code{make open} automatically updates the Table of Contents, PDF bookmarks, and chapter numbering.
+  \item[\textbf{\ref{exer:ch1-2}.}] In \code{twoside} mode, even pages place the page number on the outer-left and the chapter title on the inner-right; odd pages mirror that layout.
 \end{itemize}
 
-\section*{Chapter \ref{ch:plots-tables-code}}
+\section*{Chapter \ref{ch:formatting-options}}
 \begin{itemize}[leftmargin=1.6em]
-  \item[\textbf{\ref{exer:ch2-1}.}] Compute \code{r = A @ v - (v @ (A @ v)) * v} inside the loop and \code{break} when \code{np.linalg.norm(r) < 1e-8}.
+  \item[\textbf{\ref{exer:ch2-1}.}] Use \code{\textbackslash begin\{corollary\}[Title][cor:my-cor] ... \textbackslash end\{corollary\}} and cite it with \code{\textbackslash cref\{cor:my-cor\}}.
+  \item[\textbf{\ref{exer:ch2-2}.}] Because \code{Makefile} uses \code{latexmk}, it automatically detects changes to \code{references.bib}, reruns \code{bibtex}, and updates citations in one pass.
 \end{itemize}

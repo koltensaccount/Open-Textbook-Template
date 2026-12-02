@@ -1,78 +1,75 @@
-\chapter{Vector Spaces and Linear Combinations}
-\label{ch:vector-spaces}
+\chapter{Getting Started and Editing Your Book}
+\label{ch:getting-started}
 
 \begin{chapteroverview}
-  \item Define linear combinations, \emph{span}, and subspaces in $\R^n$.
-  \item Use margin figures, margin terms, and pedagogical callout boxes.
-  \item Reference definitions, theorems, equations, and citations cleanly.
+  \item Understand the repository layout and where every file lives.
+  \item Build your PDF in one command using Terminal, VS Code, or Overleaf.
+  \item Add chapters, switch between screen and print layouts, and use margin assets.
 \end{chapteroverview}
 
-\section{Span and Subspaces}
-\label{sec:span-subspaces}
+\section{Repository Map and Build Workflow}
+\label{sec:repo-map}
+
+Every file in this repository has one clear job. You spend 99\% of your time editing \code{book.tex} and the files inside \code{chapters/}; you never need to touch \code{styles/textbook.cls} unless you want to customize the global design (see \cref{app:customization}).
+
+\begin{itemize}[leftmargin=1.6em]
+  \item \code{book.tex} --- The root file that assembles your frontmatter, parts, chapters, appendices, bibliography, and index.
+  \item \code{frontmatter/} --- Your title page, copyright colophon, preface, and quick-reference or notation table.
+  \item \code{chapters/} --- One \code{.tex} file per chapter, written with standard \code{\textbackslash chapter} and \code{\textbackslash section} commands.
+  \item \code{figures/} --- Drop any PDF, PNG, or JPG artwork here and include it with \code{\textbackslash includegraphics\{filename\}}.
+  \item \code{references.bib} --- Standard BibTeX entries cited with \code{\textbackslash cite\{key\}} \cite{mittelbach2023latex}.
+\end{itemize}
+
+\begin{lstlisting}[language=bash, caption={The four commands you need in Terminal (from the repository root).}, label={lst:make-commands}]
+make          # Compile output/book.pdf (TOC, bibliography, and index)
+make open     # Compile and immediately open output/book.pdf
+make watch    # Auto-rebuild every time you save a .tex file
+make clean    # Delete temporary build/ and output/ folders
+\end{lstlisting}
+
+\section{Screen Mode vs.\ Print Mode}
+\label{sec:screen-vs-print}
+
+Line~7 of \code{book.tex} controls both the binding layout and optional plotting support:
+\begin{lstlisting}[language={[LaTeX]TeX}, caption={Class options available on line~7 of \texttt{book.tex}.}, label={lst:class-options}]
+\documentclass[oneside,plots]{textbook}   % Screen / tablet reading (default)
+\documentclass[twoside,plots]{textbook}   % Double-sided print binding
+\documentclass[oneside]{textbook}         % Omit [plots] for faster compiles
+\end{lstlisting}
+
+In \keyword{oneside} mode, the wide margin stays fixed on the left of every page so PDF readers and tablets never jump back and forth. Switching to \keyword{twoside} mirrors the margins onto the outer edge and starts new chapters on right-hand pages.
+
+\section{Using Margin Figures, Notes, and Terms}
+\label{sec:margin-assets}
 
 \MarginFigure[0pt]{%
-  \begin{tikzpicture}[scale=0.68]
-    \draw[RuleGray,->] (-1.9,0) -- (1.9,0) node[right,font=\sffamily\scriptsize,text=MutedText]{$x_1$};
-    \draw[RuleGray,->] (0,-1.3) -- (0,1.3) node[above,font=\sffamily\scriptsize,text=MutedText]{$x_2$};
-    \draw[Primary,very thick,->] (0,0) -- (1.4,0.6) node[right,font=\sffamily\scriptsize,text=Primary]{$\vect{v}_1$};
-    \draw[Secondary,very thick,->] (0,0) -- (-0.7,1.0) node[left,font=\sffamily\scriptsize,text=Secondary]{$\vect{v}_2$};
+  \begin{tikzpicture}[scale=0.66]
+    \draw[RuleGray,->] (-1.9,0) -- (1.9,0) node[right,font=\sffamily\scriptsize,text=MutedText]{$x$};
+    \draw[RuleGray,->] (0,-1.25) -- (0,1.25) node[above,font=\sffamily\scriptsize,text=MutedText]{$y$};
+    \draw[Primary,very thick,smooth] plot[domain=-1.7:1.7] (\x,0.35*\x*\x - 0.5);
+    \draw[Secondary,thick,dashed] (-1.7,0.4) -- (1.7,0.4);
   \end{tikzpicture}
-}{Two linearly independent vectors in $\R^2$ whose span covers the entire plane.}[fig:span-r2]
+}{A live \code{\textbackslash MarginFigure} placed in the left gutter. It shares the standard \code{figure} counter.}[fig:margin-demo]
 
-In linear algebra \cite{strang2023linear,axler2024linear}, the fundamental operation is forming a \MarginTerm[4.8cm]{linear combination}{A weighted sum $c_1\vect{v}_1 + \dots + c_k\vect{v}_k$ with scalar weights $c_i \in \R$.} of vectors. Every geometric intuition---lines, planes, and hyperplanes through the origin---arises from collecting all such combinations, as illustrated in \cref{fig:span-r2}.
+Tufte-inspired textbooks put small diagrams and definitions right beside the prose they explain \cite{tufte2001visual}. This template gives you three margin helpers:
 
-\begin{definition}[Linear Span][def:span]
-Let $V$ be a vector space over $\R$ and let $\vect{v}_1,\dots,\vect{v}_k \in V$. The \keyword{span} of $\{\vect{v}_1,\dots,\vect{v}_k\}$ is
-\begin{equation}
-  \label{eq:span}
-  \Span\{\vect{v}_1,\dots,\vect{v}_k\} = \left\{\sum_{i=1}^{k} c_i \vect{v}_i : c_i \in \R\right\}.
-\end{equation}
-\end{definition}
+\begin{itemize}[leftmargin=1.6em]
+  \item \code{\textbackslash MarginFigure[offset]\{graphic\}\{caption\}[label]} places a TikZ sketch or \code{\textbackslash includegraphics} image in the margin (\cref{fig:margin-demo}) while sharing the main \code{figure} counter so numbers never duplicate.
+  \item \code{\textbackslash MarginNote[offset]\{text\}} adds brief side commentary in muted graphite ink.
+  \item \code{\textbackslash MarginTerm[offset]\{term\}\{definition\}} bolds a key phrase in the sentence, adds it to the Index, and places a \MarginTerm[2.6cm]{margin term}{A concise glossary cue anchored in the outer margin and automatically added to the backmatter Index.} right beside the text.
+\end{itemize}
 
-\begin{theorem}[Span Is a Subspace][thm:span-subspace]
-For any finite collection $\vect{v}_1,\dots,\vect{v}_k \in V$, the set $W = \Span\{\vect{v}_1,\dots,\vect{v}_k\}$ defined in \cref{eq:span} is a \keyword{subspace} of $V$.
-\end{theorem}
-
-\begin{proof}
-Setting $c_1 = \dots = c_k = 0$ shows $\vect{0} \in W$. If $\vect{u} = \sum_i a_i \vect{v}_i$ and $\vect{w} = \sum_i b_i \vect{v}_i$ belong to $W$ and $\alpha \in \R$, then
-\[
-  \vect{u} + \vect{w} = \sum_{i=1}^{k}(a_i + b_i)\vect{v}_i \in W,
-  \qquad
-  \alpha \vect{u} = \sum_{i=1}^{k}(\alpha a_i)\vect{v}_i \in W.
-\]
-Hence $W$ is closed under addition and scalar multiplication.
-\end{proof}
-
-\section{Worked Example and Pedagogical Callouts}
-\label{sec:callouts}
-
-\begin{example}[Column Space of an Upper-Triangular Matrix][ex:col-space]
-Determine the column space of $T(\vect{x}) = A\vect{x}$, where
-\[
-  A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}.
-\]
-\solution Since $\det(A) = 1 \neq 0$, the columns of $A$ are linearly independent and span all of $\R^2$ by \cref{thm:span-subspace}.
-\end{example}
-
-\begin{takeaway}
-Every matrix--vector product $A\vect{x}$ is a linear combination of the columns of $A$, weighted by the entries of $\vect{x}$.
-\end{takeaway}
-
-\begin{pitfall}
-A line or plane that does \emph{not} pass through the origin is an affine set, not a subspace---always check $\vect{0} \in W$ first.
+\begin{pitfall}[Avoid Overlapping Margin Items]
+LaTeX's \code{marginnote} places each note at the exact vertical line where it is called. If you place a \code{\textbackslash MarginFigure} and a \code{\textbackslash MarginTerm} in the same paragraph, pass an optional vertical offset such as \code{[2.6cm]} to nudge the second item downward cleanly.
 \end{pitfall}
 
-\begin{remark}
-Typographic conventions in this template follow classic book-design principles \cite{bringhurst2012elements}: comfortable line measure, restrained accent color, and clear structural hierarchy.
-\end{remark}
-
-\begin{exercises}
+\begin{exercises}[Try It Yourself]
 \begin{exercise}[exer:ch1-1]
-Show that the set $W = \{(x,y,z)^\top \in \R^3 : x - 2y + 3z = 0\}$ is a subspace of $\R^3$, and find two vectors whose span equals $W$.
-\hint{Solve for $x$ in terms of the free variables $y$ and $z$.}
+Create a new file \code{chapters/ch03-my-chapter.tex} starting with \code{\textbackslash chapter\{My First Chapter\}}, include it in \code{book.tex}, and run \code{make open}.
+\hint{Add \code{\textbackslash input\{chapters/ch03-my-chapter\}} right below \code{ch02-math-plots-code} in \code{book.tex}.}
 \end{exercise}
 
 \begin{exercise}[exer:ch1-2]
-Explain why $S = \{(x,y)^\top \in \R^2 : x + y = 1\}$ fails to be a subspace of $\R^2$.
+Change \code{oneside} to \code{twoside} in \code{book.tex}, run \code{make}, and observe how running headers and margins mirror across even and odd pages.
 \end{exercise}
 \end{exercises}

@@ -1,19 +1,24 @@
-\FrontChapter{Notation and Symbols}
+\FrontChapter{Quick Command Reference}
 
-The table below collects the recurring mathematical symbols used throughout this book.
+Keep this table handy while writing. Every environment and macro below is defined in \code{styles/textbook.cls} and demonstrated live in Chapters~1 and~2.
 
 \begin{table}[htbp]
   \centering
-  \begin{tabular}{@{}l p{3.6in}@{}}
+  \begin{tabular}{@{}l p{3.15in}@{}}
     \toprule
-    {\sffamily\bfseries Symbol} & {\sffamily\bfseries Meaning} \\
+    {\sffamily\bfseries Command / Environment} & {\sffamily\bfseries Purpose} \\
     \midrule
-    $\R, \C, \Z, \N$      & Real, complex, integer, and natural numbers \\
-    $\vect{v}, \vect{x}$  & Column vectors in $\R^n$ or $\C^n$ \\
-    $A^\top, A^*$         & Transpose and conjugate transpose of matrix $A$ \\
-    $\Span\{\vect{v}_1,\dots,\vect{v}_k\}$ & Linear span of a set of vectors \\
-    $\rank(A)$            & Dimension of the column space of $A$ \\
-    $\dd x$               & Differential element in integration \\
+    \code{chapteroverview} & ``In This Chapter'' roadmap box at the start of a chapter \\
+    \code{definition}, \code{theorem} & Numbered math statements (plus \code{lemma}, \code{proposition}, \code{corollary}) \\
+    \code{proof} & Proof environment ending with an Oxford Ink QED square \\
+    \code{example} + \code{\textbackslash solution} & Warm-tinted worked example with inline solution marker \\
+    \code{takeaway}, \code{pitfall}, \code{remark} & Pedagogical callouts (Deep Pine, Sienna, and subtle Graphite) \\
+    \code{exercises} + \code{exercise} & End-of-chapter problem set with optional \code{\textbackslash hint\{...\}} \\
+    \code{\textbackslash MarginFigure} & Left-margin figure sharing the standard \code{figure} counter \\
+    \code{\textbackslash MarginNote} & Short side commentary in muted graphite ink \\
+    \code{\textbackslash MarginTerm\{t\}\{def\}} & Bolds term, adds index entry, and prints glossary cue in margin \\
+    \code{\textbackslash keyword\{term\}} & Bolds term in prose and automatically adds it to the Index \\
+    \code{\textbackslash code\{text\}} & Inline monospace styled in JetBrains Mono \\
     \bottomrule
   \end{tabular}
 \end{table}

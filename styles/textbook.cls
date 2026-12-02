@@ -116,7 +116,7 @@
 }
 
 \IfFontExistsTF{JetBrains Mono}{%
-  \setmonofont{JetBrains Mono}[Scale=0.82, AutoFakeBold=1.4]%
+  \setmonofont{JetBrains Mono}[Scale=0.82, AutoFakeBold=1.4, AutoFakeSlant=0.18]%
 }{%
   \setmonofont{TeX Gyre Cursor}[Scale=0.88]%
 }
