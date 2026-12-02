@@ -32,7 +32,7 @@
 \fi\fi
 
 % ----------------------------------------------------------------------------
-% 1. Page Geometry (balanced Tufte-inspired margin column + safe 0.75in trim)
+% 1. Page Geometry (MIT Swiss Margin Grid — 2.05in gutter + 5.5in text column)
 % ----------------------------------------------------------------------------
 \iftb@twoside
   \RequirePackage[
@@ -40,31 +40,31 @@
     paperheight=11in,
     twoside=true,
     inner=0.95in,
-    outer=2.2in,
-    top=0.75in,
-    bottom=0.85in,
+    outer=2.05in,
+    top=0.85in,
+    bottom=0.95in,
     headheight=22pt,
-    headsep=16pt,
+    headsep=18pt,
     footskip=28pt,
     includeheadfoot,
-    marginparwidth=1.5in,
-    marginparsep=16pt
+    marginparwidth=1.40in,
+    marginparsep=18pt
   ]{geometry}
 \else
   \RequirePackage[
     paperwidth=8.5in,
     paperheight=11in,
     twoside=false,
-    left=2.2in,
+    left=2.05in,
     right=0.95in,
-    top=0.75in,
-    bottom=0.85in,
+    top=0.85in,
+    bottom=0.95in,
     headheight=22pt,
-    headsep=16pt,
+    headsep=18pt,
     footskip=28pt,
     includeheadfoot,
-    marginparwidth=1.5in,
-    marginparsep=16pt
+    marginparwidth=1.40in,
+    marginparsep=18pt
   ]{geometry}
 \fi
 
@@ -232,11 +232,11 @@
   backgroundcolor=\color{SoftTint},
   frame=single,
   rulecolor=\color{RuleGray},
-  framesep=6pt,
+  framesep=5pt,
   xleftmargin=18pt,
   xrightmargin=4pt,
-  aboveskip=10pt,
-  belowskip=10pt,
+  aboveskip=8pt,
+  belowskip=8pt,
   breaklines=true,
   tabsize=2,
   showstringspaces=false,
@@ -299,7 +299,7 @@
 \fancypagestyle{plain}{%
   \fancyhf{}
   \renewcommand{\headrulewidth}{0pt}
-  \fancyfoot[R]{\rmfamily\small\color{MutedText}\thepage}
+  \fancyfoot[R]{\sffamily\small\color{MutedText}\thepage}
 }
 
 % Part opener (clean full-page divider for multi-part textbooks)
@@ -310,42 +310,54 @@
   {\sffamily\bfseries\fontsize{26}{32}\selectfont\color{Charcoal}}
   [\vspace{12pt}{\color{Primary}\rule{3cm}{2pt}}]
 
-% Chapter opener (real \chapter — auto-TOC, bookmarks, \nameref, APPENDIX A)
+% Chapter opener — MIT Swiss Margin (giant hanging numeral in left gutter + full-width rule)
+\newcommand{\tb@fullrule}{%
+  \vspace{10pt}\noindent
+  \iftb@twoside
+    {\color{RuleGray}\hrule height 0.8pt}%
+  \else
+    \makebox[\textwidth][r]{\color{RuleGray}\rule{\dimexpr\textwidth+\marginparwidth+\marginparsep\relax}{0.8pt}}%
+  \fi
+}
+
 \titleformat{\chapter}[display]
   {\normalfont\raggedright}
-  {\sffamily\bfseries\footnotesize\color{Primary}\MakeUppercase{\@chapapp\ \thechapter}}
+  {%
+    \iftb@twoside
+      \sffamily\bfseries\footnotesize\color{Primary}\MakeUppercase{\@chapapp\ \thechapter}%
+    \else
+      \llap{\raisebox{-28pt}[0pt][0pt]{\sffamily\bfseries\fontsize{64}{64}\selectfont\color{Primary!22}\thechapter}\hspace{\marginparsep}}%
+      \sffamily\bfseries\footnotesize\color{Primary}\MakeUppercase{\@chapapp\ \thechapter}%
+    \fi
+  }
   {4pt}
-  {\sffamily\bfseries\LARGE\color{Charcoal}}
-  [\vspace{6pt}{\color{RuleGray}\hrule height 0.8pt}]
+  {\sffamily\bfseries\fontsize{24}{30}\selectfont\color{Charcoal}}
+  [\tb@fullrule]
 
 \titleformat{name=\chapter,numberless}[display]
   {\normalfont\raggedright}
   {}
   {0pt}
-  {\sffamily\bfseries\LARGE\color{Charcoal}}
-  [\vspace{6pt}{\color{RuleGray}\hrule height 0.8pt}]
+  {\sffamily\bfseries\fontsize{24}{30}\selectfont\color{Charcoal}}
+  [\tb@fullrule]
 
-\titlespacing*{\chapter}{0pt}{0pt}{20pt}
+\titlespacing*{\chapter}{0pt}{28pt}{22pt}
 
-% Section & Subsection headings (zero descender collision, proper proximity)
-\newcommand{\tb@secbadge}[1]{%
-  \colorbox{SoftTint}{\strut\sffamily\bfseries\normalsize\color{Primary}\,#1\,}%
-}
-
+% Section & Subsection headings — Outdented Hanging Numbers in Left Gutter (zero boxy pills!)
 \titleformat{\section}[hang]
   {\Needspace*{7\baselineskip}\sffamily\bfseries\large\color{Charcoal}}
-  {\tb@secbadge{\thesection}}
-  {0.6em}
+  {\iftb@twoside{\color{Primary}\thesection}\else\llap{{\color{Primary}\thesection}\hspace{\marginparsep}}\fi}
+  {\iftb@twoside 0.6em\else 0pt\fi}
   {}
-  [\vspace{4pt}{\color{RuleGray}\hrule height 0.6pt}]
-\titlespacing*{\section}{0pt}{1.8\baselineskip}{0.65\baselineskip}
+  [\vspace{4pt}{\color{RuleGray}\hrule height 0.5pt}]
+\titlespacing*{\section}{0pt}{1.85\baselineskip}{0.65\baselineskip}
 
 \titleformat{\subsection}[hang]
   {\Needspace*{5\baselineskip}\sffamily\bfseries\normalsize\color{Primary}}
-  {\thesubsection}
-  {0.6em}
+  {\iftb@twoside{\color{MutedText}\thesubsection}\else\llap{{\sffamily\bfseries\small\color{MutedText}\thesubsection}\hspace{\marginparsep}}\fi}
+  {\iftb@twoside 0.6em\else 0pt\fi}
   {}
-\titlespacing*{\subsection}{0pt}{1.2\baselineskip}{0.4\baselineskip}
+\titlespacing*{\subsection}{0pt}{1.25\baselineskip}{0.4\baselineskip}
 
 \titleformat{\subsubsection}[hang]
   {\Needspace*{4\baselineskip}\sffamily\bfseries\small\color{Charcoal}}
@@ -454,14 +466,14 @@
   \end{tcolorbox}%
 }
 
-% Theorem / Lemma / Proposition / Corollary (shared counter for clean book numbering)
+% Theorem / Lemma / Proposition / Corollary (white surface + hairline + Charcoal bar for crisp distinction vs Definitions)
 \NewDocumentEnvironment{theorem}{O{} O{}}{%
   \Needspace*{5\baselineskip}%
   \refstepcounter{tbthm}%
   \if\relax\detokenize{#2}\relax\else\label{#2}\fi
   \begin{tcolorbox}[
     tbbox,
-    colback=SoftTint,
+    colback=white,
     borderline west={2.5pt}{0pt}{Charcoal},
     coltitle=Charcoal,
     title={THEOREM~\thetbthm\if\relax\detokenize{#1}\relax\else\quad\normalfont\itshape\color{Charcoal}#1\fi}
@@ -476,7 +488,7 @@
   \if\relax\detokenize{#2}\relax\else\label{#2}\fi
   \begin{tcolorbox}[
     tbbox,
-    colback=SoftTint,
+    colback=white,
     borderline west={2.5pt}{0pt}{Charcoal},
     coltitle=Charcoal,
     title={LEMMA~\thetbthm\if\relax\detokenize{#1}\relax\else\quad\normalfont\itshape\color{Charcoal}#1\fi}
@@ -491,7 +503,7 @@
   \if\relax\detokenize{#2}\relax\else\label{#2}\fi
   \begin{tcolorbox}[
     tbbox,
-    colback=SoftTint,
+    colback=white,
     borderline west={2.5pt}{0pt}{Charcoal},
     coltitle=Charcoal,
     title={PROPOSITION~\thetbthm\if\relax\detokenize{#1}\relax\else\quad\normalfont\itshape\color{Charcoal}#1\fi}
@@ -506,7 +518,7 @@
   \if\relax\detokenize{#2}\relax\else\label{#2}\fi
   \begin{tcolorbox}[
     tbbox,
-    colback=SoftTint,
+    colback=white,
     borderline west={2.5pt}{0pt}{MutedText},
     coltitle=Charcoal,
     title={COROLLARY~\thetbthm\if\relax\detokenize{#1}\relax\else\quad\normalfont\itshape\color{Charcoal}#1\fi}
@@ -634,13 +646,13 @@
 }
 
 \NewDocumentCommand{\MarginNote}{O{0pt} m}{%
-  \marginnote{\raggedright\rmfamily\footnotesize\color{MutedText}#2}[#1]%
+  \marginnote{\iftb@twoside\raggedright\else\raggedleft\fi\rmfamily\footnotesize\color{MutedText}#2}[#1]%
 }
 
-% Bold term in text + index entry + crisp glossary cue in margin
+% Bold term in text + index entry + crisp glossary cue locked to the Swiss vertical axis
 \NewDocumentCommand{\MarginTerm}{O{0pt} m m}{%
   \textbf{\color{Charcoal}#2}\index{#2}%
-  \marginnote{\raggedright{\sffamily\bfseries\footnotesize\color{Primary}#2}\par\vspace{1pt}{\rmfamily\footnotesize\color{MutedText}#3}}[#1]%
+  \marginnote{\iftb@twoside\raggedright\else\raggedleft\fi{\sffamily\bfseries\footnotesize\color{Primary}#2}\par\vspace{1pt}{\rmfamily\footnotesize\color{MutedText}#3}}[#1]%
 }
 
 % ----------------------------------------------------------------------------
